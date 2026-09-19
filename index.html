@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="FieldCraft Cyber: tradecraft, deployed in the field.">
+<title>FieldCraft Cyber</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000' stroke='%23777' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23999'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#a3a3a3; --dim:#6b6b6b; --faint:#3d3d3d; --line:#4a4a4a; }
+  html, body { margin:0; padding:0; background:#000; color:var(--ink); min-height:100%; }
+  body {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; text-align:center; padding:48px 24px;
+    font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mark { width:min(240px,58vw); height:auto; opacity:.96; }
+  .tagline {
+    margin-top:14px; color:var(--dim);
+    font-size:clamp(10px,2vw,12px); letter-spacing:.30em; text-transform:uppercase; text-indent:.30em;
+  }
+  .rule {
+    margin:30px auto 0; width:min(320px,64vw); height:1px;
+    background:linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+  .site {
+    margin-top:26px; color:var(--faint);
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase; text-indent:.22em;
+  }
+  ::selection { background:#222; color:#cfcfcf; }
+</style>
+</head>
+<body>
+
+<svg class="mark" viewBox="0 0 220 220" role="img" aria-label="FieldCraft Cyber insignia">
+  <!-- outer rings -->
+  <circle cx="110" cy="110" r="100" fill="none" stroke="#6e6e6e" stroke-width="3"/>
+  <circle cx="110" cy="110" r="91"  fill="none" stroke="#3a3a3a" stroke-width="1"/>
+
+  <!-- top star -->
+  <path d="M110,38 L112,43.3 L117.6,43.5 L113.2,47.1 L114.7,52.5 L110,49.4 L105.3,52.5 L106.8,47.1 L102.4,43.5 L108,43.3 Z" fill="#8c8c8c"/>
+
+  <!-- FIELDCRAFT (straight, upper chord) -->
+  <text x="110" y="76" text-anchor="middle" fill="#a3a3a3"
+        font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+        font-size="16.5" font-weight="700" letter-spacing="5.5">FIELDCRAFT</text>
+
+  <!-- center: rank chevrons (army styling) -->
+  <g fill="none" stroke="#8c8c8c" stroke-width="7" stroke-linecap="square">
+    <path d="M 78,116 L 110,96  L 142,116"/>
+    <path d="M 78,133 L 110,113 L 142,133"/>
+    <path d="M 78,150 L 110,130 L 142,150"/>
+  </g>
+
+  <!-- CYBER (straight, lower chord) -->
+  <text x="110" y="174" text-anchor="middle" fill="#a3a3a3"
+        font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+        font-size="16.5" font-weight="700" letter-spacing="10">CYBER</text>
+</svg>
+
+<div class="tagline">Tradecraft, deployed in the field</div>
+<div class="rule"></div>
+<div class="site">fieldcraftcyber.com</div>
+
+</body>
+</html>
