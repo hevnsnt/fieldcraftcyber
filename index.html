@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="FieldCraft Cyber: tradecraft, deployed in the field.">
+<meta name="description" content="FieldCraft Cyber: expert cyber tradecraft, forward deployed in the field.">
 <title>FieldCraft Cyber</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000' stroke='%23777' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23999'/%3E%3C/svg%3E">
 <style>
@@ -17,8 +17,18 @@
     -webkit-font-smoothing:antialiased;
   }
   .mark { width:min(240px,58vw); height:auto; opacity:.96; }
-  .tagline {
-    margin-top:14px; color:var(--dim);
+  .frame { position:relative; padding:20px; }
+  .frame i { position:absolute; width:16px; height:16px; border:0 solid #454545; }
+  .frame i:nth-child(1) { top:0;    left:0;  border-top-width:1px;    border-left-width:1px; }
+  .frame i:nth-child(2) { top:0;    right:0; border-top-width:1px;    border-right-width:1px; }
+  .frame i:nth-child(3) { bottom:0; left:0;  border-bottom-width:1px; border-left-width:1px; }
+  .frame i:nth-child(4) { bottom:0; right:0; border-bottom-width:1px; border-right-width:1px; }
+  .l1 {
+    margin-top:30px; font-weight:700; color:#bdbdbd;
+    font-size:clamp(12px,2.6vw,16px); letter-spacing:.34em; text-transform:uppercase; text-indent:.34em;
+  }
+  .l2 {
+    margin-top:12px; color:var(--dim);
     font-size:clamp(10px,2vw,12px); letter-spacing:.30em; text-transform:uppercase; text-indent:.30em;
   }
   .rule {
@@ -34,6 +44,7 @@
 </head>
 <body>
 
+<div class="frame"><i></i><i></i><i></i><i></i>
 <svg class="mark" viewBox="0 0 220 220" role="img" aria-label="FieldCraft Cyber insignia">
   <!-- outer rings -->
   <circle cx="110" cy="110" r="100" fill="none" stroke="#6e6e6e" stroke-width="3"/>
@@ -59,8 +70,10 @@
         font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
         font-size="16.5" font-weight="700" letter-spacing="10">CYBER</text>
 </svg>
+</div>
 
-<div class="tagline">Tradecraft, deployed in the field</div>
+<div class="l1">Expert Cyber Tradecraft</div>
+<div class="l2">Forward Deployed in the Field</div>
 <div class="rule"></div>
 <div class="site">fieldcraftcyber.com</div>
 
