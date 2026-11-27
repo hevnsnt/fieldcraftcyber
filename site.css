@@ -82,7 +82,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 @media (max-width: 640px) {
   .top .in { flex-direction: column; align-items: flex-start; }
   .reticle { margin: 40px -20px; padding: 22px 20px; }
-  .top nav { gap: 2px 16px; font-size: 14.5px; }
+  .top nav { display: grid; grid-template-columns: auto auto; gap: 2px 28px; font-size: 15px; }
   main { padding-top: 48px; }
   .lead { font-size: 19px; }
 }

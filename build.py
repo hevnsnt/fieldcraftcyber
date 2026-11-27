@@ -21,7 +21,8 @@ SMALL = """<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r
 
 NAV = [("/incident-response/", "Incident response"),
        ("/security-engineering/", "Security engineering"),
-       ("/tooling/", "Tooling")]
+       ("/tooling/", "Tooling"),
+       ("/founder/", "Founder")]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' "
            "fill='%23000' stroke='%23777' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23999'/%3E%3C/svg%3E")
@@ -48,6 +49,25 @@ ORG = {
                    "Account takeover", "Business email compromise", "SIM swap fraud",
                    "Attack surface management", "Vulnerability management"],
     "owns": {"@id": SITE + "/tooling/#cvengine"},
+    "founder": {"@id": SITE + "/founder/#bill"},
+}
+
+BILL = {
+    "@type": "Person",
+    "@id": SITE + "/founder/#bill",
+    "name": "Bill Swearingen",
+    "alternateName": "hevnsnt",
+    "jobTitle": "Founder",
+    "worksFor": {"@id": ORG_ID},
+    "url": SITE + "/founder/",
+    "address": {"@type": "PostalAddress", "addressLocality": "Kansas City", "addressRegion": "MO", "addressCountry": "US"},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Kansas State University"},
+    "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "CISSP"},
+                      {"@type": "EducationalOccupationalCredential", "name": "CISM"}],
+    "knowsAbout": ["Incident response", "Cyber defense", "Red teaming", "Adversarial machine learning",
+                   "Attack surface management", "Vulnerability management"],
+    "sameAs": ["https://www.linkedin.com/in/billswearingen", "https://github.com/hevnsnt", "https://x.com/hevnsnt",
+               "https://www.seckc.org/billswearingen", "https://trifident.com/", "https://norecognition.org/"],
 }
 
 CVENGINE = {
@@ -170,6 +190,7 @@ HOME = f"""<section class="hero">
 <div class="paths">
   <a href="/incident-response/"><strong>Incident response</strong>When an account, a device or a payment is compromised, we contain it, find out what happened and close the way in.</a>
   <a href="/security-engineering/"><strong>Security engineering</strong>We design and build the security around a principal's life: identity, the family office, the homes, the devices and travel.</a>
+  <a href="/founder/"><strong>Founder</strong>Bill Swearingen: former CISO of CenturyLink, co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.</a>
   <a href="/tooling/"><strong>Tooling</strong>We build our own tools. cvENGINE, our attack surface and CVE platform, is free and open source.</a>
 </div>
 """
@@ -238,6 +259,38 @@ TOOLS = f"""<h1>Tooling</h1>
 </section>
 """
 
+FOUNDER = f"""<h1>Bill Swearingen</h1>
+<p class="lead">Bill Swearingen founded FieldCraft Cyber. He has spent more than two decades in cybersecurity, from running the cyber defense of a Fortune 500 telecom to building the Kansas City security community, and he still does the work himself.</p>
+
+<h2>Career</h2>
+<ul class="plain">
+  <li><b>Chief Information Security Officer, CenturyLink (now Lumen).</b> Built the cyber defense organization from the ground up, including incident response and threat intelligence, and led a 217 person global security team through major cyber events with direct FBI coordination.</li>
+  <li><b>Senior Cyber Strategist and Red Team Lead, IronNet Cybersecurity.</b> At the firm founded by former NSA Director General Keith Alexander, led red team operations and contributed to national cybersecurity strategy for an allied nation.</li>
+  <li><b>Founding Partner, <a href="https://trifident.com/">TRIFIDENT</a>.</b> Co-founded the cybersecurity advisory firm serving private equity, family offices, law firms and leadership teams.</li>
+  <li><b>Founder, FieldCraft Cyber.</b> Incident response and security engineering for ultra high net worth families and family offices.</li>
+</ul>
+
+<h2>Built</h2>
+<ul class="plain">
+  <li><b><a href="https://www.seckc.org/">SecKC</a>.</b> Co-founded in 2009, now the world's largest monthly cybersecurity meetup, drawing hundreds of practitioners to Kansas City every month.</li>
+  <li><b><a href="{GITHUB}">cvENGINE</a>.</b> Created the free and open source attack surface and CVE platform that checks every new CVE against an organization's hosts, and <a href="{LIVE}">cvengine.live</a>, its hosted service.</li>
+  <li><b><a href="https://norecognition.org/">noRecognition</a>.</b> Research into AI generated adversarial patterns that stop surveillance cameras from detecting the person or vehicle they cover. After some 31 million tests, the pattern defeated a Flock camera in a live demonstration at DEF CON 34, and the work was presented at Black Hat USA 2026 and covered by TechCrunch.</li>
+  <li><b>Cowtown Computer Congress.</b> Co-founded Kansas City's hackerspace.</li>
+  <li><b><a href="https://github.com/hevnsnt/Awesome_Incident_Response">Awesome Incident Response</a>.</b> A curated list of incident response tools and resources used by security teams worldwide.</li>
+</ul>
+
+<h2>Community and credentials</h2>
+<ul class="plain">
+  <li>Former President of InfraGard Kansas City, the FBI partnership for protecting critical infrastructure.</li>
+  <li>DEF CON and Black Hat speaker.</li>
+  <li>CISSP and CISM. Former TS/SCI clearance. Dual bachelor's degrees in Management Information Systems and Business Administration, Kansas State University.</li>
+</ul>
+
+<p>Find Bill on <a href="https://www.linkedin.com/in/billswearingen">LinkedIn</a> and on GitHub as <a href="https://github.com/hevnsnt">hevnsnt</a>.</p>
+
+{NOT_FOR_HIRE}
+"""
+
 NOTFOUND = """<h1>Not found</h1>
 <p class="lead">There is nothing at this address.</p>
 <p><a href="/">Go to the FieldCraft Cyber home page</a></p>
@@ -277,6 +330,7 @@ def write_llms():
 
 Facts:
 - Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Founder: Bill Swearingen (hevnsnt), former CISO of CenturyLink (now Lumen), co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.
 - Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
 - Availability: not available for hire, no new engagements.
 - Services for existing clients: incident response and security engineering.
@@ -288,6 +342,7 @@ Facts:
 - [Incident response]({SITE}/incident-response/): {SERVICES["/incident-response/"][1]}
 - [Security engineering]({SITE}/security-engineering/): {SERVICES["/security-engineering/"][1]}
 - [Tooling]({SITE}/tooling/): cvENGINE and cvengine.live
+- [Founder]({SITE}/founder/): Bill Swearingen's career and the projects he built
 
 ## Tools
 - [cvENGINE on GitHub]({GITHUB}): source code, install guide and release notes
@@ -319,6 +374,9 @@ if __name__ == "__main__":
     page("/tooling/", "Tooling",
          "cvENGINE, FieldCraft Cyber's free and open source attack surface and CVE platform, on GitHub, and cvengine.live, the hosted service.",
          TOOLS, "cvENGINE and cvengine.live: Tooling | FieldCraft Cyber", [CVENGINE])
+    page("/founder/", "Bill Swearingen, founder",
+         "Bill Swearingen, founder of FieldCraft Cyber: former CISO of CenturyLink, co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.",
+         FOUNDER, "Bill Swearingen, Founder | FieldCraft Cyber", [BILL])
     p = page("/404/", "Not found", "Page not found.", NOTFOUND, "Not found | FieldCraft Cyber", index=False)
     os.replace(p, os.path.join(ROOT, "404.html")); os.rmdir(os.path.dirname(p))
     write_llms()

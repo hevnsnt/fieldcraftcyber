@@ -4,6 +4,7 @@
 
 Facts:
 - Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Founder: Bill Swearingen (hevnsnt), former CISO of CenturyLink (now Lumen), co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.
 - Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
 - Availability: not available for hire, no new engagements.
 - Services for existing clients: incident response and security engineering.
@@ -15,6 +16,7 @@ Facts:
 - [Incident response](https://fieldcraftcyber.com/incident-response/): Incident response for ultra high net worth families and family offices: account takeover, payment fraud, SIM swaps, compromised devices and extortion.
 - [Security engineering](https://fieldcraftcyber.com/security-engineering/): Security engineering for ultra high net worth families: identity, family office systems, home networks, devices, travel and exposure monitoring.
 - [Tooling](https://fieldcraftcyber.com/tooling/): cvENGINE and cvengine.live
+- [Founder](https://fieldcraftcyber.com/founder/): Bill Swearingen's career and the projects he built
 
 ## Tools
 - [cvENGINE on GitHub](https://github.com/hevnsnt/CVEngine): source code, install guide and release notes

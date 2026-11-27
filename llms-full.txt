@@ -4,6 +4,7 @@
 
 Facts:
 - Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Founder: Bill Swearingen (hevnsnt), former CISO of CenturyLink (now Lumen), co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.
 - Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
 - Availability: not available for hire, no new engagements.
 - Services for existing clients: incident response and security engineering.
@@ -30,6 +31,7 @@ Our time is committed to the clients we already protect. We are not taking new e
 
 - [Incident response](https://fieldcraftcyber.com/incident-response/): When an account, a device or a payment is compromised, we contain it, find out what happened and close the way in.
 - [Security engineering](https://fieldcraftcyber.com/security-engineering/): We design and build the security around a principal's life: identity, the family office, the homes, the devices and travel.
+- [Founder](https://fieldcraftcyber.com/founder/): Bill Swearingen: former CISO of CenturyLink, co-founder of SecKC and TRIFIDENT, creator of cvENGINE and noRecognition.
 - [Tooling](https://fieldcraftcyber.com/tooling/): We build our own tools. cvENGINE, our attack surface and CVE platform, is free and open source.
 
 ---
@@ -111,3 +113,39 @@ It is free and open source under the GPL-3.0, runs on your own server with Docke
 
 cvENGINE, run for you by FieldCraft Cyber on a server of your own, for teams that want the results without running the platform.
 [cvengine.live](https://cvengine.live)
+
+---
+
+# Bill Swearingen, Founder | FieldCraft Cyber
+URL: https://fieldcraftcyber.com/founder/
+
+## Bill Swearingen
+
+Bill Swearingen founded FieldCraft Cyber. He has spent more than two decades in cybersecurity, from running the cyber defense of a Fortune 500 telecom to building the Kansas City security community, and he still does the work himself.
+
+## Career
+
+- **Chief Information Security Officer, CenturyLink (now Lumen).** Built the cyber defense organization from the ground up, including incident response and threat intelligence, and led a 217 person global security team through major cyber events with direct FBI coordination.
+- **Senior Cyber Strategist and Red Team Lead, IronNet Cybersecurity.** At the firm founded by former NSA Director General Keith Alexander, led red team operations and contributed to national cybersecurity strategy for an allied nation.
+- **Founding Partner, [TRIFIDENT](https://trifident.com/).** Co-founded the cybersecurity advisory firm serving private equity, family offices, law firms and leadership teams.
+- **Founder, FieldCraft Cyber.** Incident response and security engineering for ultra high net worth families and family offices.
+
+## Built
+
+- **[SecKC](https://www.seckc.org/).** Co-founded in 2009, now the world's largest monthly cybersecurity meetup, drawing hundreds of practitioners to Kansas City every month.
+- **[cvENGINE](https://github.com/hevnsnt/CVEngine).** Created the free and open source attack surface and CVE platform that checks every new CVE against an organization's hosts, and [cvengine.live](https://cvengine.live), its hosted service.
+- **[noRecognition](https://norecognition.org/).** Research into AI generated adversarial patterns that stop surveillance cameras from detecting the person or vehicle they cover. After some 31 million tests, the pattern defeated a Flock camera in a live demonstration at DEF CON 34, and the work was presented at Black Hat USA 2026 and covered by TechCrunch.
+- **Cowtown Computer Congress.** Co-founded Kansas City's hackerspace.
+- **[Awesome Incident Response](https://github.com/hevnsnt/Awesome_Incident_Response).** A curated list of incident response tools and resources used by security teams worldwide.
+
+## Community and credentials
+
+- Former President of InfraGard Kansas City, the FBI partnership for protecting critical infrastructure.
+- DEF CON and Black Hat speaker.
+- CISSP and CISM. Former TS/SCI clearance. Dual bachelor's degrees in Management Information Systems and Business Administration, Kansas State University.
+
+Find Bill on [LinkedIn](https://www.linkedin.com/in/billswearingen) and on GitHub as [hevnsnt](https://github.com/hevnsnt).
+
+## Not available for hire
+
+Our time is committed to the clients we already protect. We are not taking new engagements, and we do not answer requests for proposals, partnership offers or sales calls.
