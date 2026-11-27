@@ -1,0 +1,88 @@
+/* FieldCraft Cyber: black field, grey insignia, one reticle frame. */
+:root {
+  --black: #000;
+  --ink: #c2c2c2;
+  --bright: #e6e6e6;
+  --dim: #9b9b9b;
+  --line: #3a3a3a;
+  --mark: #8c8c8c;
+  --narrow: "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--black); color: var(--ink); }
+body {
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+::selection { background: #262626; color: var(--bright); }
+a { color: var(--bright); text-decoration: underline; text-decoration-color: #555; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--bright); }
+a:focus-visible { outline: 1px solid var(--bright); outline-offset: 3px; }
+
+/* header */
+.top { border-bottom: 1px solid var(--line); }
+.top .in, footer .in {
+  max-width: 760px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bright); }
+.brand svg { width: 34px; height: 34px; }
+.brand span { font-family: var(--narrow); font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; }
+.top nav a { color: var(--dim); text-decoration: none; padding: 6px 0; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--bright); }
+
+/* content */
+main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 32px) 72px; }
+h1, h2 { font-family: var(--narrow); color: var(--bright); font-weight: 700; line-height: 1.1; letter-spacing: .01em; }
+h1 { font-size: clamp(40px, 7vw, 64px); margin: 0 0 22px; }
+h2 { font-size: clamp(24px, 3.4vw, 30px); margin: 64px 0 14px; }
+p { margin: 0 0 18px; max-width: 64ch; }
+.lead { font-size: 21px; line-height: 1.5; color: var(--bright); }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 14px 0; border-top: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: 1px solid var(--line); }
+ul.plain b { color: var(--bright); font-weight: 600; }
+ol.steps { padding-left: 1.4em; margin: 0; }
+ol.steps li { padding: 6px 0 6px 6px; }
+ol.steps li::marker { font-family: var(--narrow); color: var(--dim); font-weight: 700; }
+ol.steps b { color: var(--bright); font-weight: 600; }
+
+/* the one bold thing: the reticle frame */
+.reticle { position: relative; padding: 26px 28px; margin: 48px -28px; }
+.reticle > i { position: absolute; width: 18px; height: 18px; border: 0 solid #5a5a5a; }
+.reticle > i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.reticle > i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.reticle > i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.reticle > i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.reticle h2 { margin-top: 0; }
+.reticle p:last-child { margin-bottom: 0; }
+
+/* home hero */
+.hero { padding: 0 0 8px; }
+.hero svg { width: min(150px, 40vw); height: auto; display: block; }
+.hero .motto { margin: 18px 0 10px; font-family: var(--narrow); color: var(--dim); font-size: 19px; letter-spacing: .03em; }
+.paths { display: grid; gap: 0; margin-top: 18px; }
+.paths a { display: block; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.paths a:last-child { border-bottom: 1px solid var(--line); }
+.paths a strong { display: block; font-family: var(--narrow); font-size: 24px; color: var(--bright); }
+.paths a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+
+.tool { padding: 24px 0; border-top: 1px solid var(--line); }
+.tool:last-of-type { border-bottom: 1px solid var(--line); }
+.tool h3 { font-family: var(--narrow); color: var(--bright); font-size: 26px; margin: 0 0 8px; }
+.tool .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
+
+footer { border-top: 1px solid var(--line); font-size: 15px; color: var(--dim); }
+footer a { color: var(--dim); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 640px) {
+  .top .in { flex-direction: column; align-items: flex-start; }
+  .reticle { margin: 40px -20px; padding: 22px 20px; }
+  .top nav { gap: 2px 16px; font-size: 14.5px; }
+  main { padding-top: 48px; }
+  .lead { font-size: 19px; }
+}
