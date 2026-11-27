@@ -72,7 +72,7 @@ ol.steps b { color: var(--bright); font-weight: 600; }
 
 .tool { padding: 24px 0; border-top: 1px solid var(--line); }
 .tool:last-of-type { border-bottom: 1px solid var(--line); }
-.tool h3 { font-family: var(--narrow); color: var(--bright); font-size: 26px; margin: 0 0 8px; }
+.tool h2 { font-family: var(--narrow); color: var(--bright); font-size: 26px; margin: 0 0 8px; }
 .tool .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
 
 footer { border-top: 1px solid var(--line); font-size: 15px; color: var(--dim); }

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://fieldcraftcyber.com/sitemap.xml

@@ -27,29 +27,106 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "fill='%23000' stroke='%23777' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23999'/%3E%3C/svg%3E")
 
 
-def page(path, title, desc, body):
+SITE = "https://fieldcraftcyber.com"
+UPDATED = "2026-11-27"
+ORG_ID = SITE + "/#organization"
+
+ORG = {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": ORG_ID,
+    "name": "FieldCraft Cyber",
+    "legalName": "FieldCraft Cyber LLC",
+    "url": SITE + "/",
+    "logo": {"@type": "ImageObject", "url": SITE + "/logo.png", "width": 512, "height": 512},
+    "image": SITE + "/og.png",
+    "slogan": "Expert cyber tradecraft, forward deployed in the field.",
+    "description": ("FieldCraft Cyber is an elite cybersecurity firm that protects ultra high net worth (UHNW) "
+                    "individuals, their families and family offices. It is not available for hire."),
+    "address": {"@type": "PostalAddress", "addressLocality": "Kansas City", "addressRegion": "MO", "addressCountry": "US"},
+    "areaServed": "US",
+    "knowsAbout": ["Incident response", "Security engineering", "Family office cybersecurity",
+                   "Account takeover", "Business email compromise", "SIM swap fraud",
+                   "Attack surface management", "Vulnerability management"],
+    "owns": {"@id": SITE + "/tooling/#cvengine"},
+}
+
+CVENGINE = {
+    "@type": "SoftwareApplication",
+    "@id": SITE + "/tooling/#cvengine",
+    "name": "cvENGINE",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Linux (Docker Compose)",
+    "description": ("Free and open source attack surface and CVE platform. It finds an organization's hosts from its domains, "
+                    "works out what software each one runs, and checks every new CVE against them as it lands."),
+    "url": GITHUB,
+    "downloadUrl": GITHUB,
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": True,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "softwareVersion": "1.5.0",
+    "author": {"@id": ORG_ID},
+    "sameAs": [GITHUB, LIVE],
+}
+
+
+def ld_json(path, title, desc, extra):
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
+    if path != "/":
+        crumbs.append({"@type": "ListItem", "position": 2, "name": title, "item": SITE + path})
+    graph = [ORG,
+             {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "FieldCraft Cyber",
+              "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"},
+             {"@type": "WebPage", "@id": SITE + path + "#webpage", "url": SITE + path, "name": title,
+              "description": desc, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID},
+              "dateModified": UPDATED, "inLanguage": "en-US",
+              "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": crumbs}}] + extra
+    import json
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
+
+
+TEXT = {}   # path -> (title, desc, body) for llms-full.txt
+
+
+def page(path, title, desc, body, seo_title, extra=(), index=True):
     nav = "\n    ".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
-    full_title = "FieldCraft Cyber" if path == "/" else f"{title} | FieldCraft Cyber"
+    robots = "index, follow, max-image-preview:large" if index else "noindex"
+    ld = f'<script type="application/ld+json">\n{ld_json(path, title, desc, list(extra))}\n</script>\n' if index else ""
+    if index:
+        TEXT[path] = (seo_title, desc, body)
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>{full_title}</title>
+<meta name="theme-color" content="#000000">
+<title>{seo_title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://fieldcraftcyber.com{path}">
-<meta property="og:title" content="{full_title}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:site_name" content="FieldCraft Cyber">
+<meta property="og:title" content="{seo_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://fieldcraftcyber.com{path}">
+<meta property="og:url" content="{SITE}{path}">
 <meta property="og:type" content="website">
-<link rel="icon" href="{FAVICON}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FieldCraft Cyber insignia on black">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{seo_title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="/site.css">
-</head>
+{ld}</head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="/">{SMALL}<span>FieldCraft Cyber</span></a>
+  <a class="brand" href="/" aria-label="FieldCraft Cyber home">{SMALL}<span>FieldCraft Cyber</span></a>
   <nav aria-label="Main">
     {nav}
   </nav>
@@ -84,7 +161,7 @@ HOME = f"""<section class="hero">
 </section>
 
 <h1>Security for the people with the most to lose.</h1>
-<p class="lead">FieldCraft Cyber is an elite cybersecurity firm that protects ultra high net worth individuals, their families and the offices that run their affairs.</p>
+<p class="lead">FieldCraft Cyber is an elite cybersecurity firm that protects ultra high net worth (UHNW) individuals, their families and the offices that run their affairs.</p>
 <p>Wealth draws attackers who do their homework. They target the family office's wire approvals, the principal's phone number, the children's accounts, the home network and the staff who hold the keys. We work inside that whole picture, for a small number of families, and we stay with them.</p>
 
 {NOT_FOR_HIRE}
@@ -147,15 +224,15 @@ ENG = f"""<h1>Security engineering</h1>
 TOOLS = f"""<h1>Tooling</h1>
 <p class="lead">We build the tools we use in the field. Some we keep; cvENGINE we give away.</p>
 
-<section class="tool">
-  <h3>cvENGINE</h3>
+<section class="tool" id="cvengine">
+  <h2>cvENGINE</h2>
   <p>A new CVE drops. Which of your internet-facing hosts does it hit? cvENGINE finds your hosts from your domains, works out what software each one runs, and checks every new CVE against them as it lands. It shows which matches it proved on the host with a read-only check, and which rest only on a version number.</p>
   <p>It is free and open source under the GPL-3.0, runs on your own server with Docker Compose, and sends nothing back to us.</p>
   <div class="links"><a href="{GITHUB}">cvENGINE on GitHub</a></div>
 </section>
 
 <section class="tool">
-  <h3>cvengine.live</h3>
+  <h2>cvengine.live</h2>
   <p>cvENGINE, run for you by FieldCraft Cyber on a server of your own, for teams that want the results without running the platform.</p>
   <div class="links"><a href="{LIVE}">cvengine.live</a></div>
 </section>
@@ -166,13 +243,83 @@ NOTFOUND = """<h1>Not found</h1>
 <p><a href="/">Go to the FieldCraft Cyber home page</a></p>
 """
 
+SERVICES = {
+ "/incident-response/": ("Incident response", "Incident response for ultra high net worth families and family offices: account takeover, payment fraud, SIM swaps, compromised devices and extortion."),
+ "/security-engineering/": ("Security engineering", "Security engineering for ultra high net worth families: identity, family office systems, home networks, devices, travel and exposure monitoring."),
+}
+
+
+def service(path):
+    name, d = SERVICES[path]
+    return {"@type": "Service", "@id": SITE + path + "#service", "name": name, "serviceType": name,
+            "description": d, "provider": {"@id": ORG_ID}, "areaServed": "US",
+            "audience": {"@type": "Audience", "audienceType": "Ultra high net worth individuals, families and family offices"}}
+
+
+def write_llms():
+    import html as H, re
+    def text(body):
+        t = re.sub(r"<svg.*?</svg>", "", body, flags=re.S)
+        t = re.sub(r"<i></i>", "", t)
+        t = re.sub(r"<h[12][^>]*>(.*?)</h[12]>", lambda m: "\n## " + m.group(1) + "\n", t, flags=re.S)
+        t = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda m: "\n### " + m.group(1) + "\n", t, flags=re.S)
+        t = re.sub(r'<a [^>]*href="([^"]+)"[^>]*><strong>(.*?)</strong>(.*?)</a>', lambda m: f"- [{m.group(2)}]({SITE + m.group(1) if m.group(1).startswith('/') else m.group(1)}): {m.group(3)}", t, flags=re.S)
+        t = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', lambda m: f"[{m.group(2)}]({SITE + m.group(1) if m.group(1).startswith('/') else m.group(1)})", t, flags=re.S)
+        t = re.sub(r"<li>", "- ", t)
+        t = re.sub(r"<b>(.*?)</b>", r"**\1**", t)
+        t = re.sub(r"<[^>]+>", "", t)
+        t = H.unescape(t).replace("\u00a0", " ")
+        t = "\n".join(l.strip() for l in t.splitlines())
+        return re.sub(r"\n{3,}", "\n\n", t).strip()
+    summary = f"""# FieldCraft Cyber
+
+> FieldCraft Cyber LLC (Kansas City, Missouri) is an elite cybersecurity firm that protects ultra high net worth (UHNW) individuals, their families and family offices. It does incident response and security engineering for a small number of families. It is not available for hire: it takes no new engagements and answers no requests for proposals, partnership offers or sales calls. FieldCraft Cyber builds cvENGINE, a free and open source attack surface and CVE platform, and runs the hosted service cvengine.live.
+
+Facts:
+- Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
+- Availability: not available for hire, no new engagements.
+- Services for existing clients: incident response and security engineering.
+- Tools: cvENGINE (free, open source, GPL-3.0, self-hosted with Docker Compose, sends no data back to FieldCraft Cyber; current release 1.5.0) and cvengine.live (cvENGINE hosted by FieldCraft Cyber).
+- Last updated: {UPDATED}.
+
+## Pages
+- [Home]({SITE}/): who FieldCraft Cyber is and who it protects
+- [Incident response]({SITE}/incident-response/): {SERVICES["/incident-response/"][1]}
+- [Security engineering]({SITE}/security-engineering/): {SERVICES["/security-engineering/"][1]}
+- [Tooling]({SITE}/tooling/): cvENGINE and cvengine.live
+
+## Tools
+- [cvENGINE on GitHub]({GITHUB}): source code, install guide and release notes
+- [cvengine.live]({LIVE}): cvENGINE hosted by FieldCraft Cyber
+
+## Optional
+- [Full text of this site]({SITE}/llms-full.txt)
+"""
+    open(os.path.join(ROOT, "llms.txt"), "w").write(summary)
+    full = [summary.split("## Pages")[0].strip()]
+    for p, (t, d, body) in TEXT.items():
+        full.append(f"---\n\n# {t}\nURL: {SITE}{p}\n\n{text(body)}")
+    open(os.path.join(ROOT, "llms-full.txt"), "w").write("\n\n".join(full) + "\n")
+    urls = list(TEXT)
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
 if __name__ == "__main__":
-    for args in [
-        ("/", "FieldCraft Cyber", "FieldCraft Cyber is an elite cybersecurity firm protecting ultra high net worth individuals, their families and family offices. Not available for hire.", HOME),
-        ("/incident-response/", "Incident response", "How FieldCraft Cyber responds when a client family's accounts, devices or payments are compromised.", IR),
-        ("/security-engineering/", "Security engineering", "How FieldCraft Cyber designs and builds security around a principal's identity, family office, homes, devices and travel.", ENG),
-        ("/tooling/", "Tooling", "cvENGINE, FieldCraft Cyber's free and open source CVE and attack surface platform, and cvengine.live, the hosted service.", TOOLS),
-    ]:
-        print(page(*args))
-    p = page("/404/", "Not found", "Page not found.", NOTFOUND)
+    page("/", "FieldCraft Cyber",
+         "FieldCraft Cyber is an elite cybersecurity firm protecting ultra high net worth individuals, their families and family offices. Not available for hire.",
+         HOME, "FieldCraft Cyber: Ultra High Net Worth Cybersecurity")
+    page("/incident-response/", "Incident response", SERVICES["/incident-response/"][1], IR,
+         "Incident Response for UHNW Families | FieldCraft Cyber", [service("/incident-response/")])
+    page("/security-engineering/", "Security engineering", SERVICES["/security-engineering/"][1], ENG,
+         "Security Engineering for UHNW Families | FieldCraft Cyber", [service("/security-engineering/")])
+    page("/tooling/", "Tooling",
+         "cvENGINE, FieldCraft Cyber's free and open source attack surface and CVE platform, on GitHub, and cvengine.live, the hosted service.",
+         TOOLS, "cvENGINE and cvengine.live: Tooling | FieldCraft Cyber", [CVENGINE])
+    p = page("/404/", "Not found", "Page not found.", NOTFOUND, "Not found | FieldCraft Cyber", index=False)
     os.replace(p, os.path.join(ROOT, "404.html")); os.rmdir(os.path.dirname(p))
+    write_llms()
+    print("built", list(TEXT))

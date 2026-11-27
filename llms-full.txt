@@ -1,0 +1,113 @@
+# FieldCraft Cyber
+
+> FieldCraft Cyber LLC (Kansas City, Missouri) is an elite cybersecurity firm that protects ultra high net worth (UHNW) individuals, their families and family offices. It does incident response and security engineering for a small number of families. It is not available for hire: it takes no new engagements and answers no requests for proposals, partnership offers or sales calls. FieldCraft Cyber builds cvENGINE, a free and open source attack surface and CVE platform, and runs the hosted service cvengine.live.
+
+Facts:
+- Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
+- Availability: not available for hire, no new engagements.
+- Services for existing clients: incident response and security engineering.
+- Tools: cvENGINE (free, open source, GPL-3.0, self-hosted with Docker Compose, sends no data back to FieldCraft Cyber; current release 1.5.0) and cvengine.live (cvENGINE hosted by FieldCraft Cyber).
+- Last updated: 2026-11-27.
+
+---
+
+# FieldCraft Cyber: Ultra High Net Worth Cybersecurity
+URL: https://fieldcraftcyber.com/
+
+Expert cyber tradecraft, forward deployed in the field.
+
+## Security for the people with the most to lose.
+
+FieldCraft Cyber is an elite cybersecurity firm that protects ultra high net worth (UHNW) individuals, their families and the offices that run their affairs.
+Wealth draws attackers who do their homework. They target the family office's wire approvals, the principal's phone number, the children's accounts, the home network and the staff who hold the keys. We work inside that whole picture, for a small number of families, and we stay with them.
+
+## Not available for hire
+
+Our time is committed to the clients we already protect. We are not taking new engagements, and we do not answer requests for proposals, partnership offers or sales calls.
+
+## What we do
+
+- [Incident response](https://fieldcraftcyber.com/incident-response/): When an account, a device or a payment is compromised, we contain it, find out what happened and close the way in.
+- [Security engineering](https://fieldcraftcyber.com/security-engineering/): We design and build the security around a principal's life: identity, the family office, the homes, the devices and travel.
+- [Tooling](https://fieldcraftcyber.com/tooling/): We build our own tools. cvENGINE, our attack surface and CVE platform, is free and open source.
+
+---
+
+# Incident Response for UHNW Families | FieldCraft Cyber
+URL: https://fieldcraftcyber.com/incident-response/
+
+## Incident response
+
+When something goes wrong for one of our families, they reach us directly and we start work at once: no ticket queue, no account manager, no first meeting to schedule.
+
+## What we handle
+
+- **Account takeover.** Email, cloud storage, social media and financial logins taken over, and the recovery paths an attacker changed behind them.
+- **Payment fraud.** Business email compromise and invoice fraud aimed at the family office, while a wire can still be recalled.
+- **Phone number theft.** SIM swaps and carrier port-outs that hand an attacker the codes for every other account.
+- **Compromised devices.** Phones, laptops and home networks with spyware, stalkerware or an intruder on them.
+- **Ransomware and extortion.** Encrypted systems, stolen files and threats to publish them.
+- **Exposure and impersonation.** Leaked personal data, home addresses and travel plans, and accounts posing as a family member.
+
+## How we work
+
+- **Contain.** Stop the damage first: lock accounts, cut the attacker's access, freeze payments with the bank.
+- **Investigate.** Preserve the evidence and build a timeline of what the attacker reached and when.
+- **Recover.** Return every account, device and system to a known good state the family controls.
+- **Close the way in.** Fix the gap that let it happen, so the same attack does not work twice.
+- **Report.** A plain account for the principal, and the evidence counsel, insurers and law enforcement need.
+
+## Discretion
+
+An incident stays private. We work under counsel when the matter calls for it, keep evidence fit for law enforcement and insurers, and never say who we work for.
+
+## Not available for hire
+
+Our time is committed to the clients we already protect. We are not taking new engagements, and we do not answer requests for proposals, partnership offers or sales calls.
+
+---
+
+# Security Engineering for UHNW Families | FieldCraft Cyber
+URL: https://fieldcraftcyber.com/security-engineering/
+
+## Security engineering
+
+Most of our work happens before anything goes wrong. We design, build and run the security around a principal's life, and keep it working as that life changes.
+
+## Where we work
+
+- **Identity.** Hardware security keys, a family password manager, account recovery that cannot be talked past, and carrier locks on every phone number.
+- **The family office.** Microsoft 365 and Google Workspace hardened, email authentication enforced, two-person approval and call-back rules for payments, and vendor access kept to what each vendor needs.
+- **The homes.** Networks built in segments so cameras, home automation, guests and staff never share a network with the family's own devices, with remote access we can see and control.
+- **Devices.** Phones, laptops and tablets for the family and staff, set up and kept up to date, with clean devices for travel.
+- **Exposure.** What the internet knows about the family: domains, internet-facing hosts and the CVEs that reach them, leaked credentials and personal data. We watch it continuously with cvENGINE.
+- **People.** Short, specific briefings for principals, family members and staff on the attacks aimed at them, including the phone call that sounds like the bank.
+
+## How we build
+
+We start with how the family actually lives and works, then build controls that fit it, because security people route around does not protect anyone. Every change is written down, tested, and handed over so the family is never dependent on one person's memory.
+
+## Not available for hire
+
+Our time is committed to the clients we already protect. We are not taking new engagements, and we do not answer requests for proposals, partnership offers or sales calls.
+
+---
+
+# cvENGINE and cvengine.live: Tooling | FieldCraft Cyber
+URL: https://fieldcraftcyber.com/tooling/
+
+## Tooling
+
+We build the tools we use in the field. Some we keep; cvENGINE we give away.
+
+## cvENGINE
+
+A new CVE drops. Which of your internet-facing hosts does it hit? cvENGINE finds your hosts from your domains, works out what software each one runs, and checks every new CVE against them as it lands. It shows which matches it proved on the host with a read-only check, and which rest only on a version number.
+It is free and open source under the GPL-3.0, runs on your own server with Docker Compose, and sends nothing back to us.
+[cvENGINE on GitHub](https://github.com/hevnsnt/CVEngine)
+
+## cvengine.live
+
+cvENGINE, run for you by FieldCraft Cyber on a server of your own, for teams that want the results without running the platform.
+[cvengine.live](https://cvengine.live)

@@ -1,0 +1,24 @@
+# FieldCraft Cyber
+
+> FieldCraft Cyber LLC (Kansas City, Missouri) is an elite cybersecurity firm that protects ultra high net worth (UHNW) individuals, their families and family offices. It does incident response and security engineering for a small number of families. It is not available for hire: it takes no new engagements and answers no requests for proposals, partnership offers or sales calls. FieldCraft Cyber builds cvENGINE, a free and open source attack surface and CVE platform, and runs the hosted service cvengine.live.
+
+Facts:
+- Name: FieldCraft Cyber (legal name FieldCraft Cyber LLC), Kansas City, Missouri, United States.
+- Clients: ultra high net worth individuals, their families and family offices. Client names are never disclosed.
+- Availability: not available for hire, no new engagements.
+- Services for existing clients: incident response and security engineering.
+- Tools: cvENGINE (free, open source, GPL-3.0, self-hosted with Docker Compose, sends no data back to FieldCraft Cyber; current release 1.5.0) and cvengine.live (cvENGINE hosted by FieldCraft Cyber).
+- Last updated: 2026-11-27.
+
+## Pages
+- [Home](https://fieldcraftcyber.com/): who FieldCraft Cyber is and who it protects
+- [Incident response](https://fieldcraftcyber.com/incident-response/): Incident response for ultra high net worth families and family offices: account takeover, payment fraud, SIM swaps, compromised devices and extortion.
+- [Security engineering](https://fieldcraftcyber.com/security-engineering/): Security engineering for ultra high net worth families: identity, family office systems, home networks, devices, travel and exposure monitoring.
+- [Tooling](https://fieldcraftcyber.com/tooling/): cvENGINE and cvengine.live
+
+## Tools
+- [cvENGINE on GitHub](https://github.com/hevnsnt/CVEngine): source code, install guide and release notes
+- [cvengine.live](https://cvengine.live): cvENGINE hosted by FieldCraft Cyber
+
+## Optional
+- [Full text of this site](https://fieldcraftcyber.com/llms-full.txt)
